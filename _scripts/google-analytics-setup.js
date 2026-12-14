@@ -6,4 +6,4 @@ function gtag() {
   window.dataLayer.push(arguments);
 }
 gtag("js", new Date());
-gtag("config", "{{ site.google_analytics }}");
+gtag("config", {{ site.google_analytics | strip | jsonify }});

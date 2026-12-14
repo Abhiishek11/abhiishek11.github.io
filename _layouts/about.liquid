@@ -1,80 +1,98 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
+{% assign socials = site.data.socials %}
+<div class="profile-overview">
+  <div>
+    <h1>
       {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
+        {{ site.first_name -}}
+        {%- if site.middle_name %} {{ site.middle_name }}{% endif %}
         {{ site.last_name }}
       {% else %}
         {{ site.title }}
       {% endif %}
     </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
-
-  <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
+    <p class="profile-affiliation">{{ page.subtitle }}</p>
+    <p>{{ page.intro }}</p>
+    {% if page.internship %}
+      <section class="internship-note" aria-labelledby="internship-title">
+        <h2 id="internship-title">{{ page.internship.title }}</h2>
+        <p>{{ page.internship.description }}</p>
+      </section>
+    {% endif %}
+    <div class="profile-bio">{{ content }}</div>
+  </div>
+  {% if page.profile or page.social %}
+    <div class="profile-contact">
+      {% if page.profile.image %}
+        <div class="profile-photo">
+          <img src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}" alt="{{ page.profile.image_alt | escape }}">
+        </div>
+      {% endif %}
+      {% if page.social %}
+        <ul class="link-list" role="list">
+          {% if socials.email %}
+            <li>
+              <a href="mailto:{{ socials.email | encode_email }}"><i class="ti ti-mail" aria-hidden="true"></i><span>Email</span></a>
+            </li>
           {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-      </div>
-    {% endif %}
-
-    <div class="clearfix">{{ content }}</div>
-
-    <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
-      {% include news.liquid limit=true %}
-    {% endif %}
-
-    <!-- Latest posts -->
-    {% if page.latest_posts and page.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-      </h2>
-      {% include latest_posts.liquid %}
-    {% endif %}
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
-      </div>
-    {% endif %}
-
-    {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
-      {% include newsletter.liquid center=true %}
-    {% endif %}
-  </article>
+          {% if socials.scholar_userid %}
+            <li>
+              <a href="https://scholar.google.com/citations?user={{ socials.scholar_userid }}"
+                ><i class="ti ti-school" aria-hidden="true"></i><span>Google Scholar</span></a
+              >
+            </li>
+          {% endif %}
+          {% if socials.github_username %}
+            <li>
+              <a href="https://github.com/{{ socials.github_username }}"><i class="ti ti-brand-github" aria-hidden="true"></i><span>GitHub</span></a>
+            </li>
+          {% endif %}
+          {% if socials.linkedin_username %}
+            <li>
+              <a href="https://www.linkedin.com/in/{{ socials.linkedin_username }}/"
+                ><i class="ti ti-brand-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a
+              >
+            </li>
+          {% endif %}
+          {% if socials.orcid_id %}
+            <li>
+              <a href="https://orcid.org/{{ socials.orcid_id }}"><i class="ai ai-orcid" aria-hidden="true"></i><span>ORCID</span></a>
+            </li>
+          {% endif %}
+        </ul>
+      {% endif %}
+      {% if page.profile.more_info %}
+        <address class="profile-address">
+          <strong>Office</strong><br>
+          {{ page.profile.more_info }}
+        </address>
+      {% endif %}
+    </div>
+  {% endif %}
 </div>
+
+{% if page.announcements.enabled %}
+  <section class="home-section">
+    <h2>News</h2>
+    {% include news.liquid limit=true %}
+    <p><a href="{{ '/news/' | relative_url }}">All news</a></p>
+  </section>
+{% endif %}
+
+{% if page.selected_papers %}
+  <section class="home-section">
+    <h2>Selected publications</h2>
+    {% include selected_papers.liquid %}
+    <p><a href="{{ '/publications/' | relative_url }}">All publications</a></p>
+  </section>
+{% endif %}
+
+{% if page.latest_posts.enabled %}
+  <section class="home-section">
+    <h2>Latest posts</h2>
+    {% include latest_posts.liquid %}
+    <p><a href="{{ '/blog/' | relative_url }}">All posts</a></p>
+  </section>
+{% endif %}

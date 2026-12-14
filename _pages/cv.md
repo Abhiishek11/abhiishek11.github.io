@@ -1,11 +1,11 @@
 ---
-layout: cv
+layout: page
 permalink: /cv/
-title: cv
+title: Curriculum vitae
 nav: true
-nav_order: 5
-cv_pdf: Abhishek_Academic_CV_v1_website.pdf # you can also use external links here
-description: Click on the right button to view my CV. 
-toc:
-  sidebar: left
+nav_title: CV
+nav_order: 4
+cv_pdf: Abhishek_Academic_CV_v1_website.pdf
 ---
+
+[View the curriculum vitae (PDF)]({{ page.cv_pdf | prepend: '/assets/pdf/' | relative_url }})

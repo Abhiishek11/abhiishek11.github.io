@@ -17,8 +17,18 @@ let setThemeSetting = (themeSetting) => {
   localStorage.setItem("theme", themeSetting);
 
   document.documentElement.setAttribute("data-theme-setting", themeSetting);
+  updateThemeLabel(themeSetting);
 
   applyTheme();
+};
+
+let updateThemeLabel = (setting) => {
+  const button = document.getElementById("light-toggle");
+  if (!button) return;
+
+  const label = `Change color theme (current: ${setting})`;
+  button.setAttribute("aria-label", label);
+  button.title = label;
 };
 
 // Apply the computed dark or light theme to the website.
@@ -28,7 +38,6 @@ let applyTheme = () => {
   transTheme();
   setHighlight(theme);
   setGiscusTheme(theme);
-  setSearchTheme(theme);
 
   // if mermaid is not defined, do nothing
   if (typeof mermaid !== "undefined") {
@@ -233,17 +242,6 @@ let setVegaLiteTheme = (theme) => {
   });
 };
 
-let setSearchTheme = (theme) => {
-  const ninjaKeys = document.querySelector("ninja-keys");
-  if (!ninjaKeys) return;
-
-  if (theme === "dark") {
-    ninjaKeys.classList.add("dark");
-  } else {
-    ninjaKeys.classList.remove("dark");
-  }
-};
-
 let transTheme = () => {
   document.documentElement.classList.add("transition");
   window.setTimeout(() => {
@@ -285,6 +283,9 @@ let initTheme = () => {
   // Add event listener to the theme toggle button.
   document.addEventListener("DOMContentLoaded", function () {
     const mode_toggle = document.getElementById("light-toggle");
+
+    if (!mode_toggle) return;
+    updateThemeLabel(determineThemeSetting());
 
     mode_toggle.addEventListener("click", function () {
       toggleThemeSetting();
